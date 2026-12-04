@@ -1,0 +1,14 @@
+{
+  "name": "new-year-greeting-voice",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-03",
+  "vars": {
+    "SITE_ORIGIN": "https://YOUR-ACCOUNT.github.io",
+    "CLOUDFLARE_ACCOUNT_ID": "",
+    "CLOUDFLARE_GATEWAY_ID": "default"
+  },
+  "ratelimits": [
+    { "name": "VOICE_PER_VISITOR", "namespace_id": "16011", "simple": { "limit": 4, "period": 60 } },
+    { "name": "VOICE_PER_SITE", "namespace_id": "16012", "simple": { "limit": 60, "period": 60 } }
+  ]
+}

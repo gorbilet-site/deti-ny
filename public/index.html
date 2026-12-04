@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff6ed">
+  <meta name="description" content="Персональное видеопоздравление от Деда Мороза, розыгрыши билетов и праздничная афиша для всей семьи в Санкт-Петербурге.">
+  <title>Новый год · Маленький Петербуржец</title>
+  <link rel="icon" href="./assets/snowflake.svg" type="image/svg+xml">
+  <link rel="preload" as="font" href="./assets/great-vibes-cyrillic.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Перейти к содержанию</a>
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Маленький Петербуржец — к началу">
+        <img class="brand-mark" src="./assets/balloon.png" alt="" width="1080" height="1080">
+        <img class="brand-logo" src="./assets/wordmark.png" alt="Маленький Петербуржец" width="972" height="287">
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="navigation" hidden>
+        <span>Меню</span><i aria-hidden="true"></i>
+      </button>
+      <nav class="navigation" id="navigation" aria-label="Разделы сайта">
+        <a href="#letter">Дед Мороз</a>
+        <a href="#giveaways">Розыгрыши</a>
+        <a href="#events">Афиша</a>
+      </nav>
+      <a href="#letter" class="button button-outline header-button">Получить видео</a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-art" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 780px)" srcset="./assets/petersburg-postcard-mobile.webp">
+          <img src="./assets/petersburg-postcard.webp" alt="" width="1536" height="1024" fetchpriority="high">
+        </picture>
+      </div>
+      <div class="hero-snow" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <div class="hero-content">
+          <div class="hero-stars" aria-hidden="true"><span class="star"></span><span class="star"></span><span class="star"></span></div>
+          <h1 id="hero-title"><span data-copy="heroTitle">Новый год</span> <em data-copy="heroAccent">в Петербурге</em></h1>
+          <p data-copy="heroBody">Попросите Деда Мороза записать личное поздравление, выберите праздник для всей семьи или попробуйте выиграть билеты.</p>
+          <div class="hero-actions">
+            <a class="button button-red" href="#letter"><span data-icon="video" aria-hidden="true"></span>Видео от Деда Мороза</a>
+            <a class="button button-paper" href="#events">Смотреть афишу</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section letter-section" id="letter" aria-labelledby="letter-title">
+      <div class="wrap letter-card">
+        <div class="letter-art">
+          <img src="./assets/ded-moroz-portrait.jpg" alt="Дед Мороз в вышитой шубе у новогодней ёлки" width="576" height="1024" loading="lazy" decoding="async">
+          <span class="wax-seal" aria-hidden="true">❄</span>
+        </div>
+        <div class="letter-panel">
+          <div class="section-intro">
+            <h2 id="letter-title" data-copy="letterTitle">Видеопоздравление от Деда Мороза</h2>
+            <p data-copy="letterBody">Напиши своё имя и загадай желание. Дед Мороз назовёт тебя по имени и вспомнит о твоём желании.</p>
+          </div>
+          <form id="greeting-form">
+            <label for="name">Как тебя зовут?</label>
+            <input id="name" name="name" placeholder="Например, Саша" required maxlength="45" autocomplete="off" spellcheck="false">
+            <label for="wish">Какой подарок ты хочешь получить на Новый год?</label>
+            <textarea id="wish" name="wish" placeholder="Например, набор для рисования" required maxlength="160" rows="2" autocomplete="off"></textarea>
+            <button class="button button-red submit" type="submit" disabled><span data-icon="video" aria-hidden="true"></span>Создать видеопоздравление</button>
+            <progress id="video-progress" class="video-progress" max="1" aria-label="Готовность видео" hidden></progress>
+          </form>
+          <div class="result" id="result" hidden>
+            <h3 id="result-title" tabindex="-1">Твоё видео от Деда Мороза</h3>
+            <video id="greeting-video" controls playsinline preload="auto" aria-label="Персональное видеопоздравление от Деда Мороза"></video>
+            <div class="result-actions">
+              <a class="button button-red" id="download-greeting" download>Скачать видео</a>
+              <button class="button button-outline" type="button" id="reset-greeting">Изменить имя или желание</button>
+            </div>
+            <details class="greeting-transcript">
+              <summary>Текст поздравления</summary>
+              <p id="result-text" class="result-text"></p>
+            </details>
+          </div>
+          <p class="form-status" id="greeting-status" role="status" aria-live="polite"></p>
+          <p class="form-hint" id="cloud-voice-note" hidden>Имя и желание передаются сервису озвучки для создания видео.</p>
+        </div>
+      </div>
+    </section>
+    <section class="section giveaway-section" id="giveaways" aria-labelledby="giveaway-title">
+      <div class="wrap">
+        <div class="section-intro">
+          <h2 id="giveaway-title" data-copy="giveawayTitle">Новогодние розыгрыши</h2>
+        </div>
+        <div class="giveaway-grid">
+          <article class="giveaway-card max-card">
+            <div class="giveaway-content">
+              <div class="service-mark max-mark" aria-label="MAX"><img alt="" hidden><span>MAX</span></div>
+              <h3 data-copy="maxTitle">Дарим билеты на новогодние сказки!</h3>
+              <p data-copy="maxBody">Впереди целых 6 розыгрышей! Участвуйте и выигрывайте билеты на лучшие новогодние представления Петербурга.</p>
+              <a class="button button-red" id="max-link" target="_blank" rel="noopener noreferrer" hidden>Участвовать в розыгрышах</a>
+              <p class="link-note" id="max-note">Ссылка на бот появится перед стартом.</p>
+            </div>
+            <img class="giveaway-art" src="./assets/gifts-postcard.webp" alt="" width="960" height="640" loading="lazy" decoding="async">
+          </article>
+          <article class="giveaway-card vk-card">
+            <span class="giveaway-spark star" aria-hidden="true"></span>
+            <div class="giveaway-content">
+              <div class="service-mark vk-mark" aria-label="ВКонтакте"><span>ВКонтакте</span></div>
+              <h3 data-copy="vkTitle">А ещё у нас есть подарки ВКонтакте!</h3>
+              <p data-copy="vkBody">Заглядывайте в наше сообщество — там тоже можно выиграть билеты на новогодние представления.</p>
+              <a class="button button-ink" id="vk-link" target="_blank" rel="noopener noreferrer" hidden>Перейти к розыгрышу</a>
+              <p class="link-note" id="vk-note">Ссылка на розыгрыш появится перед стартом.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="section events-section" id="events" aria-labelledby="events-title">
+      <div class="wrap">
+        <div class="events-heading">
+          <div class="section-intro">
+            <h2 id="events-title" data-copy="eventsTitle">Новогодняя афиша</h2>
+            <p data-copy="eventsBody">Куда пойти с детьми на новогодних каникулах в Петербурге.</p>
+          </div>
+          <div class="filters">
+            <label>Дата<input type="date" id="date-filter"></label>
+            <label>Возраст<select id="age-filter" aria-describedby="age-unavailable" disabled>
+              <option value="">Любой возраст</option>
+              <option>0+</option><option>3+</option><option>6+</option><option>12+</option>
+            </select></label>
+            <button class="text-button reset-filters" type="button" id="reset-filters" hidden>Сбросить фильтры</button>
+          </div>
+        </div>
+        <p class="filter-note" id="age-unavailable" hidden>В таблице пока нет возрастных отметок для фильтра.</p>
+        <div class="directory-message">
+          <span class="directory-icon" data-icon="calendar" aria-hidden="true"></span>
+          <p class="directory-status" id="events-status" role="status">Загружаем афишу…</p>
+          <button class="text-button" id="reload-events" type="button" hidden>Обновить афишу</button>
+        </div>
+        <div class="event-grid" id="event-grid"></div>
+        <noscript><p>Для фильтров афиши и генератора поздравлений включите JavaScript в браузере.</p></noscript>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="#top" aria-label="Маленький Петербуржец — к началу">
+        <img class="brand-mark" src="./assets/balloon.png" alt="" width="1080" height="1080">
+        <img class="brand-logo" src="./assets/wordmark.png" alt="Маленький Петербуржец" width="972" height="287">
+      </a>
+      <p data-copy="footerGreeting">С Новым годом, Петербург!</p>
+      <a class="back-top" href="#top">К началу страницы</a>
+    </div>
+  </footer>
+  <template id="event-template">
+    <article class="event-card">
+      <div class="event-image"><img alt="" loading="lazy" decoding="async"><span class="event-category"></span></div>
+      <div class="event-content">
+        <h3></h3>
+        <p class="event-description"></p>
+        <ul class="event-details">
+          <li data-info="date"><span data-icon="calendar" aria-hidden="true"></span><span class="event-date"></span></li>
+          <li data-info="venue"><span data-icon="pin" aria-hidden="true"></span><span class="event-place"></span></li>
+          <li data-info="admission"><span data-icon="ticket" aria-hidden="true"></span><span class="event-age"></span><span class="event-separator" aria-hidden="true">·</span><span class="event-price"></span><s class="event-old-price"></s></li>
+        </ul>
+        <a class="button button-outline event-link" target="_blank" rel="noopener noreferrer" hidden>Купить билет</a>
+      </div>
+    </article>
+  </template>
+</body>
+</html>

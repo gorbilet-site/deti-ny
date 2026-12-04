@@ -1,0 +1,11 @@
+/dist/
+/.env
+/.env.*
+!/.env.example
+**/.dev.vars
+**/.dev.vars.*
+/cloudflare/.env
+/cloudflare/.env.*
+/cloudflare/.wrangler/
+/node_modules/
+/Управление сайтом.html

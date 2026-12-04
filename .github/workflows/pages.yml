@@ -1,0 +1,50 @@
+name: Publish the New Year site
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - uses: actions/configure-pages@v5
+      - uses: actions/cache@v4
+        with:
+          path: dist/pages/speech
+          key: pages-speech-${{ hashFiles('src/speech-assets.js', 'build-pages.js') }}
+      - name: Build the static site
+        run: npm run build:pages
+        env:
+          SHEETS_SPREADSHEET_ID: ${{ secrets.SHEETS_SPREADSHEET_ID }}
+          SHEETS_SERVICE_ACCOUNT_JSON: ${{ secrets.SHEETS_SERVICE_ACCOUNT_JSON }}
+          SHEETS_EVENTS_TAB: ${{ vars.SHEETS_EVENTS_TAB }}
+          SHEETS_SEASON_START_YEAR: ${{ vars.SHEETS_SEASON_START_YEAR }}
+          MAX_BOT_URL: ${{ vars.MAX_BOT_URL }}
+          VK_GIVEAWAY_URL: ${{ vars.VK_GIVEAWAY_URL }}
+          BALLOON_LOGO: ${{ vars.BALLOON_LOGO }}
+          TEXT_LOGO: ${{ vars.TEXT_LOGO }}
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist/pages
+      - id: deployment
+        uses: actions/deploy-pages@v4

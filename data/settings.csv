@@ -1,0 +1,17 @@
+Ключ,Значение,Что меняется
+heroTitle,,Заголовок первого экрана
+heroAccent,,Последние слова заголовка
+heroBody,,Текст первого экрана
+letterTitle,,Заголовок блока Деда Мороза
+letterBody,,Текст блока Деда Мороза
+giveawayTitle,,Заголовок блока розыгрышей
+maxTitle,,Заголовок MAX
+maxBody,,Анонс MAX
+maxUrl,https://max.ru/id7813296237_1_bot,Ссылка на бот MAX
+vkTitle,,Заголовок ВКонтакте
+vkBody,,Анонс ВКонтакте
+vkUrl,,Ссылка на розыгрыш ВКонтакте
+vkCommunityUrl,https://vk.ru/gorbilet_deti,Ссылка на сообщество ВКонтакте
+eventsTitle,,Заголовок афиши
+eventsBody,,Текст блока афиши
+footerGreeting,,Финальное поздравление
