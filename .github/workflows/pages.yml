@@ -37,6 +37,8 @@ jobs:
         env:
           SHEETS_SPREADSHEET_ID: ${{ secrets.SHEETS_SPREADSHEET_ID }}
           SHEETS_SERVICE_ACCOUNT_JSON: ${{ secrets.SHEETS_SERVICE_ACCOUNT_JSON }}
+          SHEETS_RELAY_URL: ${{ secrets.SHEETS_RELAY_URL }}
+          SHEETS_RELAY_TOKEN: ${{ secrets.SHEETS_RELAY_TOKEN }}
           SHEETS_EVENTS_TAB: ${{ vars.SHEETS_EVENTS_TAB }}
           SHEETS_SEASON_START_YEAR: ${{ vars.SHEETS_SEASON_START_YEAR }}
           MAX_BOT_URL: ${{ vars.MAX_BOT_URL }}

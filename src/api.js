@@ -233,7 +233,7 @@ export function createApi({
       const season = Number(env.SHEETS_SEASON_START_YEAR);
       const year = Number.isInteger(season) && season >= 1900 && season <= 2099 ? season : undefined;
       const feed = hasPrivateSheet(env)
-        ? await getCachedFeed('afisha.csv', 'private:' + env.SHEETS_SPREADSHEET_ID + ':' + env.SHEETS_EVENTS_TAB,
+        ? await getCachedFeed('afisha.csv', 'private:' + (env.SHEETS_RELAY_URL || env.SHEETS_SPREADSHEET_ID) + ':' + env.SHEETS_EVENTS_TAB,
           async () => normalizeEvents(await readPrivateEvents(env, fetcher), year))
         : await getSheet('afisha.csv', env.SHEETS_FEED_URL, (csv, html) => {
         const rows = readEventSheet(csv);
